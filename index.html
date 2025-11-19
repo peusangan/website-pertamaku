@@ -76,6 +76,98 @@
         </div>
     </section>
 
+    <!-- Image Gallery Section -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <h2>Project Gallery</h2>
+            <p class="section-subtitle">Lihat koleksi project dan design yang sudah saya buat</p>
+            
+            <div class="gallery-filters">
+                <button class="filter-btn active" data-filter="all">All Projects</button>
+                <button class="filter-btn" data-filter="web">Web Design</button>
+                <button class="filter-btn" data-filter="mobile">Mobile App</button>
+                <button class="filter-btn" data-filter="ui">UI/UX</button>
+            </div>
+            
+            <div class="gallery-grid">
+                <!-- Project 1 -->
+                <div class="gallery-item" data-category="web">
+                    <div class="gallery-image">
+                        <img src="images/project1.jpg" alt="Website Portfolio Project" onerror="this.style.display='none'">
+                        <div class="image-placeholder">🎨 Web Design</div>
+                    </div>
+                    <div class="gallery-content">
+                        <h3>Personal Portfolio Website</h3>
+                        <p>Website portfolio responsive dengan dark mode dan animasi modern</p>
+                        <div class="gallery-tech">
+                            <span class="tech-tag">HTML</span>
+                            <span class="tech-tag">CSS</span>
+                            <span class="tech-tag">JavaScript</span>
+                        </div>
+                        <div class="gallery-links">
+                            <a href="#" class="gallery-link">Live Demo</a>
+                            <a href="https://github.com/peusangan/website-pertamaku" class="gallery-link">Source Code</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="gallery-item" data-category="mobile">
+                    <div class="gallery-image">
+                        <img src="images/project2.jpg" alt="Mobile App Design" onerror="this.style.display='none'">
+                        <div class="image-placeholder">📱 Mobile App</div>
+                    </div>
+                    <div class="gallery-content">
+                        <h3>Fitness Tracking App</h3>
+                        <p>Aplikasi mobile untuk tracking progress fitness dan nutrisi harian</p>
+                        <div class="gallery-tech">
+                            <span class="tech-tag">React Native</span>
+                            <span class="tech-tag">Firebase</span>
+                            <span class="tech-tag">UI/UX</span>
+                        </div>
+                        <div class="gallery-links">
+                            <a href="#" class="gallery-link">App Store</a>
+                            <a href="#" class="gallery-link">Play Store</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="gallery-item" data-category="ui">
+                    <div class="gallery-image">
+                        <img src="images/project3.jpg" alt="UI/UX Design" onerror="this.style.display='none'">
+                        <div class="image-placeholder">✨ UI/UX Design</div>
+                    </div>
+                    <div class="gallery-content">
+                        <h3>E-commerce Dashboard</h3>
+                        <p>Dashboard admin untuk manage produk, orders, dan analytics toko online</p>
+                        <div class="gallery-tech">
+                            <span class="tech-tag">Figma</span>
+                            <span class="tech-tag">Prototyping</span>
+                            <span class="tech-tag">User Research</span>
+                        </div>
+                        <div class="gallery-links">
+                            <a href="#" class="gallery-link">View Prototype</a>
+                            <a href="#" class="gallery-link">Case Study</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- Image Modal -->
+<div id="imageModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <img id="modalImage" src="" alt="">
+        <div class="modal-info">
+            <h3 id="modalTitle"></h3>
+            <p id="modalDescription"></p>
+        </div>
+    </div>
+</div>
+
     <!-- Contact Section -->
     <section id="contact" class="contact">
         <div class="container">

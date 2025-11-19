@@ -72,6 +72,103 @@ window.addEventListener('load', function() {
     }, 500);
 });
 
+// IMAGE GALLERY FUNCTIONALITY
+function initImageGallery() {
+    // Filter functionality
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    
+    filterButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            // Remove active class from all buttons
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            
+            // Add active class to clicked button
+            this.classList.add('active');
+            
+            const filterValue = this.getAttribute('data-filter');
+            
+            // Filter gallery items
+            galleryItems.forEach(item => {
+                if (filterValue === 'all') {
+                    item.style.display = 'block';
+                } else {
+                    const itemCategory = item.getAttribute('data-category');
+                    if (itemCategory === filterValue) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                }
+            });
+            
+            // Add animation to filtered items
+            setTimeout(() => {
+                galleryItems.forEach(item => {
+                    if (item.style.display !== 'none') {
+                        item.style.animation = 'fadeIn 0.5s ease';
+                    }
+                });
+            }, 50);
+        });
+    });
+    
+    // Modal functionality
+    const modal = document.getElementById('imageModal');
+    const modalImage = document.getElementById('modalImage');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDescription = document.getElementById('modalDescription');
+    const closeModal = document.querySelector('.close-modal');
+    
+    // Open modal when gallery image is clicked
+    document.querySelectorAll('.gallery-image').forEach((image, index) => {
+        image.addEventListener('click', function() {
+            const item = this.closest('.gallery-item');
+            const title = item.querySelector('h3').textContent;
+            const description = item.querySelector('p').textContent;
+            const img = item.querySelector('img');
+            
+            if (img.src && !img.src.includes('undefined')) {
+                modalImage.src = img.src;
+                modalImage.alt = img.alt;
+            }
+            
+            modalTitle.textContent = title;
+            modalDescription.textContent = description;
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden'; // Prevent scrolling
+        });
+    });
+    
+    // Close modal
+    closeModal.addEventListener('click', function() {
+        modal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+    });
+    
+    // Close modal when clicking outside
+    modal.addEventListener('click', function(e) {
+        if (e.target === modal) {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+    });
+    
+    // Close modal with Escape key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && modal.style.display === 'block') {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+    });
+}
+
+// Update DOMContentLoaded event
+document.addEventListener('DOMContentLoaded', function() {
+    initDarkMode();
+    initImageGallery(); // Tambahkan ini
+});
+
 // DARK MODE FUNCTIONALITY
 function initDarkMode() {
     // Create toggle button

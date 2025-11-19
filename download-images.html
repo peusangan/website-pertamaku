@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Download Sample Images</title>
+    <style>
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 20px;
+        }
+        .image-item {
+            text-align: center;
+        }
+        img {
+            width: 300px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        button {
+            margin: 10px;
+            padding: 10px 20px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Right-click → Save Image As → Save ke folder 'images'</h1>
+    
+    <div class="image-grid">
+        <div class="image-item">
+            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=300&h=200&fit=crop" alt="Coding">
+            <p>project1.jpg</p>
+            <button onclick="downloadImage('https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&h=400&fit=crop', 'project1.jpg')">Download</button>
+        </div>
+        
+        <div class="image-item">
+            <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?w=300&h=200&fit=crop" alt="Web Design">
+            <p>project2.jpg</p>
+            <button onclick="downloadImage('https://images.unsplash.com/photo-1547658719-da2b51169166?w=600&h=400&fit=crop', 'project2.jpg')">Download</button>
+        </div>
+        
+        <div class="image-item">
+            <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=300&h=200&fit=crop" alt="Mobile App">
+            <p>project3.jpg</p>
+            <button onclick="downloadImage('https://images.unsplash.com/photo-1551650975-87deedd944c3?w=600&h=400&fit=crop', 'project3.jpg')">Download</button>
+        </div>
+    </div>
+
+    <script>
+        function downloadImage(url, filename) {
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = filename;
+            link.click();
+        }
+    </script>
+</body>
+</html>
