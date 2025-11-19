@@ -71,3 +71,45 @@ window.addEventListener('load', function() {
         typeWriter(heroText, originalText, 100);
     }, 500);
 });
+
+// DARK MODE FUNCTIONALITY
+function initDarkMode() {
+    // Create toggle button
+    const darkModeToggle = document.createElement('button');
+    darkModeToggle.className = 'dark-mode-toggle';
+    darkModeToggle.innerHTML = '🌙 Dark Mode';
+    darkModeToggle.id = 'darkModeToggle';
+    
+    // Add click event
+    darkModeToggle.addEventListener('click', function() {
+        document.body.classList.toggle('dark-mode');
+        const isDarkMode = document.body.classList.contains('dark-mode');
+        
+        // Update button text
+        this.innerHTML = isDarkMode ? '☀️ Light Mode' : '🌙 Dark Mode';
+        
+        // Save preference to localStorage
+        localStorage.setItem('darkMode', isDarkMode);
+        
+        // Optional: Add animation
+        this.style.transform = 'scale(0.95)';
+        setTimeout(() => {
+            this.style.transform = 'scale(1)';
+        }, 150);
+    });
+    
+    // Add button to body
+    document.body.appendChild(darkModeToggle);
+    
+    // Load saved preference
+    const savedDarkMode = localStorage.getItem('darkMode') === 'true';
+    if (savedDarkMode) {
+        document.body.classList.add('dark-mode');
+        darkModeToggle.innerHTML = '☀️ Light Mode';
+    }
+}
+
+// Initialize dark mode when page loads
+document.addEventListener('DOMContentLoaded', function() {
+    initDarkMode();
+});
