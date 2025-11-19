@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Portfolio Saya</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header dan Navigation -->
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h2>PortfolioKu</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">Tentang</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Halo, Saya <span class="highlight">Alex</span></h1>
+            <p>Web Developer Pemula yang Bersemangat</p>
+            <button class="cta-button" onclick="alert('Halo! Terima kasih sudah mengunjungi website saya!')">
+                Kenali Saya Lebih Dekat
+            </button>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2>Tentang Saya</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Saya adalah seorang web developer pemula yang sedang belajar coding. Saya memiliki passion dalam membuat website yang menarik dan fungsional.</p>
+                    <p>Skills yang sedang saya pelajari:</p>
+                    <ul>
+                        <li>HTML & CSS</li>
+                        <li>JavaScript</li>
+                        <li>Responsive Design</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="portfolio">
+        <div class="container">
+            <h2>Portfolio Saya</h2>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <h3>Website Pertama</h3>
+                    <p>Website portfolio sederhana menggunakan HTML & CSS</p>
+                </div>
+                <div class="portfolio-item">
+                    <h3>Landing Page</h3>
+                    <p>Halaman promosi produk dengan design responsif</p>
+                </div>
+                <div class="portfolio-item">
+                    <h3>Blog Pribadi</h3>
+                    <p>Website blog dengan sistem komentar sederhana</p>
+                </div>
+                <div class="portfolio-item">
+                    <h3>Proyek Baru</h3>
+                    <p>Deskripsi proyek yang sedang dikerjakan</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Hubungi Saya</h2>
+            <form class="contact-form">
+                <input type="text" placeholder="Nama Anda" required>
+                <input type="email" placeholder="Email Anda" required>
+                <textarea placeholder="Pesan Anda" rows="5" required></textarea>
+                <button type="submit">Kirim Pesan</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 PortfolioKu. Dibuat dengan ❤️ banyak ☕</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
