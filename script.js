@@ -72,6 +72,173 @@ window.addEventListener('load', function() {
     }, 500);
 });
 
+// SCROLL ANIMATIONS
+function initScrollAnimations() {
+    const animatedElements = document.querySelectorAll('.animate-on-scroll, .animate-fade-left, .animate-fade-right, .stagger-animate');
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('animated');
+                
+                // Remove observer after animation
+                if (!entry.target.classList.contains('stagger-animate')) {
+                    observer.unobserve(entry.target);
+                }
+            }
+        });
+    }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    });
+    
+    animatedElements.forEach(element => {
+        observer.observe(element);
+    });
+}
+
+// NAVBAR SCROLL EFFECT
+function initNavbarScroll() {
+    const header = document.querySelector('header');
+    const progressBar = document.createElement('div');
+    progressBar.className = 'progress-bar';
+    
+    const progressContainer = document.createElement('div');
+    progressContainer.className = 'progress-container';
+    progressContainer.appendChild(progressBar);
+    
+    document.body.appendChild(progressContainer);
+    
+    window.addEventListener('scroll', () => {
+        const scrolled = window.pageYOffset;
+        const height = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = (scrolled / height) * 100;
+        
+        progressBar.style.width = progress + '%';
+        
+        if (scrolled > 100) {
+            header.classList.add('scrolled');
+        } else {
+            header.classList.remove('scrolled');
+        }
+    });
+}
+
+// CUSTOM CURSOR (optional)
+function initCustomCursor() {
+    if (window.matchMedia('(pointer: fine)').matches) { // Only for devices with fine pointer
+        const cursor = document.createElement('div');
+        cursor.className = 'custom-cursor';
+        
+        const cursorFollower = document.createElement('div');
+        cursorFollower.className = 'custom-cursor-follower';
+        
+        document.body.appendChild(cursor);
+        document.body.appendChild(cursorFollower);
+        
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            
+            setTimeout(() => {
+                cursorFollower.style.left = e.clientX + 'px';
+                cursorFollower.style.top = e.clientY + 'px';
+            }, 100);
+        });
+        
+        // Cursor effects on interactive elements
+        const interactiveElements = document.querySelectorAll('a, button, .gallery-item, .portfolio-item, input, textarea');
+        
+        interactiveElements.forEach(element => {
+            element.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'scale(1.5)';
+                cursorFollower.style.transform = 'scale(1.2)';
+                cursor.style.background = 'rgba(231, 76, 60, 0.8)';
+            });
+            
+            element.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'scale(1)';
+                cursorFollower.style.transform = 'scale(1)';
+                cursor.style.background = 'rgba(52, 152, 219, 0.5)';
+            });
+        });
+    }
+}
+
+// FORM LOADING ANIMATION
+function initFormAnimations() {
+    const contactForm = document.querySelector('.contact-form');
+    
+    if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const submitBtn = this.querySelector('.submit-btn');
+            submitBtn.classList.add('loading');
+            
+            // Simulate form submission
+            setTimeout(() => {
+                submitBtn.classList.remove('loading');
+                alert('Pesan berhasil dikirim! Terima kasih 😊');
+                this.reset();
+            }, 2000);
+        });
+    }
+}
+
+// TYPEWRITER EFFECT
+function initTypewriter() {
+    const heroTitle = document.querySelector('.hero-content h1');
+    if (heroTitle) {
+        const text = heroTitle.innerHTML;
+        heroTitle.innerHTML = '';
+        heroTitle.classList.add('typewriter');
+        
+        setTimeout(() => {
+            heroTitle.innerHTML = text;
+            heroTitle.style.animation = 'none';
+            heroTitle.style.borderRight = 'none';
+        }, 3000);
+    }
+}
+
+// PARALLAX EFFECT
+function initParallax() {
+    window.addEventListener('scroll', () => {
+        const scrolled = window.pageYOffset;
+        const parallaxElements = document.querySelectorAll('.float-circle');
+        
+        parallaxElements.forEach((element, index) => {
+            const speed = 0.5 + (index * 0.1);
+            element.style.transform = `translateY(${scrolled * speed * 0.1}px)`;
+        });
+    });
+}
+
+// UPDATE DOMContentLoaded EVENT
+document.addEventListener('DOMContentLoaded', function() {
+    initDarkMode();
+    initImageGallery();
+    initScrollAnimations();
+    initNavbarScroll();
+    initFormAnimations();
+    initTypewriter();
+    initParallax();
+    
+    // Optional: Uncomment jika mau pakai custom cursor
+    // initCustomCursor();
+});
+
+// PAGE LOAD ANIMATION
+window.addEventListener('load', function() {
+    document.body.style.opacity = '0';
+    document.body.style.transition = 'opacity 0.5s ease';
+    
+    setTimeout(() => {
+        document.body.style.opacity = '1';
+    }, 100);
+});
+
 // IMAGE GALLERY FUNCTIONALITY
 function initImageGallery() {
     // Filter functionality

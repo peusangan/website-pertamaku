@@ -25,19 +25,38 @@
     <!-- Hero Section -->
     <section id="home" class="hero">
         <div class="hero-content">
-            <h1>Halo, Saya <span class="highlight">Alex</span></h1>
-            <p>Web Developer Pemula yang Bersemangat</p>
-            <button class="cta-button" onclick="alert('Halo! Terima kasih sudah mengunjungi website saya!')">
+            <h1 class="animate-on-scroll">
+                Halo, Saya <span class="highlight animate-pulse">Alex</span>
+            </h1>
+            <p class="animate-on-scroll" style="transition-delay: 0.2s">
+                Web Developer Pemula yang Bersemangat
+            </p>
+            <button class="cta-button animate-on-scroll" 
+                    style="transition-delay: 0.4s"
+                    onclick="alert('Halo! Terima kasih sudah mengunjungi website saya!')">
                 Kenali Saya Lebih Dekat
             </button>
+            
+            <!-- Floating elements untuk decoration -->
+            <div class="floating-elements">
+                <div class="float-circle circle-1 animate-float"></div>
+                <div class="float-circle circle-2 animate-float" style="animation-delay: 1s"></div>
+                <div class="float-circle circle-3 animate-float" style="animation-delay: 2s"></div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="scroll-indicator animate-pulse">
+            <span>Scroll untuk explore</span>
+            <div class="scroll-arrow"></div>
         </div>
     </section>
 
     <!-- About Section -->
     <section id="about" class="about">
         <div class="container">
-            <h2>Tentang Saya</h2>
-            <div class="about-content">
+            <h2 class="animate-on-scroll">Tentang Saya</h2>
+            <div class="about-content stagger-animate">
                 <div class="about-text">
                     <p>Saya adalah seorang web developer pemula yang sedang belajar coding. Saya memiliki passion dalam membuat website yang menarik dan fungsional.</p>
                     <p>Skills yang sedang saya pelajari:</p>
@@ -45,6 +64,7 @@
                         <li>HTML & CSS</li>
                         <li>JavaScript</li>
                         <li>Responsive Design</li>
+                        <li>Git & GitHub</li>
                     </ul>
                 </div>
             </div>
@@ -54,23 +74,22 @@
     <!-- Portfolio Section -->
     <section id="portfolio" class="portfolio">
         <div class="container">
-            <h2>Portfolio Saya</h2>
-            <div class="portfolio-grid">
+            <h2 class="animate-fade-left">Portfolio Saya</h2>
+            <div class="portfolio-grid stagger-animate">
                 <div class="portfolio-item">
+                    <div class="portfolio-icon">💼</div>
                     <h3>Website Pertama</h3>
                     <p>Website portfolio sederhana menggunakan HTML & CSS</p>
                 </div>
                 <div class="portfolio-item">
+                    <div class="portfolio-icon">🚀</div>
                     <h3>Landing Page</h3>
                     <p>Halaman promosi produk dengan design responsif</p>
                 </div>
                 <div class="portfolio-item">
+                    <div class="portfolio-icon">📝</div>
                     <h3>Blog Pribadi</h3>
                     <p>Website blog dengan sistem komentar sederhana</p>
-                </div>
-                <div class="portfolio-item">
-                    <h3>Proyek Baru</h3>
-                    <p>Deskripsi proyek yang sedang dikerjakan</p>
                 </div>
             </div>
         </div>
@@ -171,12 +190,15 @@
     <!-- Contact Section -->
     <section id="contact" class="contact">
         <div class="container">
-            <h2>Hubungi Saya</h2>
-            <form class="contact-form">
+            <h2 class="animate-fade-right">Hubungi Saya</h2>
+            <form class="contact-form stagger-animate">
                 <input type="text" placeholder="Nama Anda" required>
                 <input type="email" placeholder="Email Anda" required>
                 <textarea placeholder="Pesan Anda" rows="5" required></textarea>
-                <button type="submit">Kirim Pesan</button>
+                <button type="submit" class="submit-btn">
+                    <span class="btn-text">Kirim Pesan</span>
+                    <span class="btn-loading">Mengirim...</span>
+                </button>
             </form>
         </div>
     </section>
